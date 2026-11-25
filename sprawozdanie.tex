@@ -37,4 +37,16 @@
 
 To jest mój text i nikogo innego! \( e^{i \tau} = 0 \).
 
+\section{Czas uniksowy}
+Czas uniksowy to standardowy sposób zapisywania czasu, który polega na zapisywaniu ilości sekund od 00:00:00 UTC 1 stycznia 1970.
+Zapisywanie ilości sekund zamiast np. dni, miesięcy, i lat pozwala uniknąć problemów związanych z np. strefami czasowymi, latami przestępnymi, czy różnymi długościami miesięcy (zamiast tego te problemy wytępują dopiero kiedy chce się datę wyświetlić w czytelnym formacie).
+Do 2026 roku czas unixowy uwzględniał sekundy przestępne, tzn. kiedy taka się pojawiała to nie zmieniał wartości, i przez dwie sekundy miał taką samą wartość.
+Od 2026 czas unixowy mierzy rzeczywisty czas od 1 stycznia 1970. Oznacza to że powoli desynhronizyje się z rzeczywistą orbitą ziemi.
+
+\subsection{Problem roku 2038}
+Wiele systemów zapisuje czas unixowy jako 32 bitową liczbe całkowitą.
+03:14:07 19 stycznia 2038 taka reprezentacja osiągnie \(2^{31} - 1\) czyli swoją maksymalną wartość, więc nie będzie się dało zapisywać późniejszych dat.
+Dodatkowo może nastąpić tak zwany overflow, czyli liczba zmieni się na minimalną wartość (\(-2^{31}\)), która oznacza 20:45:52 13 grudnia 1901.
+Najprzostrzy sposób rozwiązanie tego problemu jest używanie liczby 64 bitowej, która starczy na 292 miliardy lat.
+
 \end{document}
